@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Pedido #{{ pedido.id }}</h2>
+<p><strong>Cliente:</strong> {{ pedido.cliente.nombre }}</p>
+<p><strong>Fecha:</strong> {{ pedido.fecha_pedido }}</p>
+<p><strong>Estado:</strong> {{ pedido.estado }}</p>
+
+<h3 class="mt-4">Detalles</h3>
+<table class="table table-striped">
+    <tr><th>Producto</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th></tr>
+    {% for d in detalles %}
+    <tr>
+        <td>{{ d.producto.nombre }}</td>
+        <td>{{ d.cantidad }}</td>
+        <td>${{ d.precio_unitario }}</td>
+        <td>${{ d.subtotal }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3 class="mt-3">Total: ${{ pedido.total }}</h3>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Mis pedidos</h2>
+
+{% if pedidos %}
+<table class="table">
+    <tr>
+        <th>ID</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Total</th>
+        <th></th>
+    </tr>
+
+    {% for pedido in pedidos %}
+    <tr>
+        <td>{{ pedido.id }}</td>
+        <td>{{ pedido.fecha_pedido|date:"d/m/Y H:i" }}</td>
+        <td>{{ pedido.estado }}</td>
+        <td>${{ pedido.total }}</td>
+        <td>
+            <a class="btn btn-sm btn-primary" href="{% url 'pedido_detalle' pedido.id %}">Ver</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No tienes pedidos registrados.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="mb-4">Carrito</h1>
+
+<!-- BLOQUE DE MENSAJES DJANGO -->
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} mt-2" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+<!-- FIN MENSAJES -->
+
+{% if not cart %}
+    <div class="alert alert-info mt-4">Tu carrito está vacío.</div>
+
+    <a href="{% url 'producto_list' %}" class="btn btn-primary mt-3">
+        Ver productos
+    </a>
+{% else %}
+
+    <table class="table table-striped mt-4">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for key, item in cart.items %}
+            <tr>
+                <td>{{ item.nombre }}</td>
+
+                <td>
+                    <a href="{% url 'decrease_quantity' key %}" class="btn btn-sm btn-outline-secondary">-</a>
+                    {{ item.cantidad }}
+                    <a href="{% url 'increase_quantity' key %}" class="btn btn-sm btn-outline-secondary">+</a>
+                </td>
+
+                <td>${{ item.precio }}</td>
+                <td>${{ item.precio|floatformat:0|add:item.cantidad }}</td>
+
+                <td>
+                    <a href="{% url 'remove_from_cart' key %}" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 class="fw-bold">Total: ${{ total }}</h3>
+
+    <div class="mt-4">
+        <a href="{% url 'clear_cart' %}" class="btn btn-warning">Vaciar carrito</a>
+        <a href="{% url 'checkout' %}" class="btn btn-success">Comprar</a>
+    </div>
+
+{% endif %}
+
+{% endblock %}

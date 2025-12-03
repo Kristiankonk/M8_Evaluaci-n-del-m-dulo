@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- ========================== -->
+<!-- HERO SECTION -->
+<!-- ========================== -->
+<section class="bg-dark text-light py-5">
+   <div class="hero-banner"
+     style="
+        background-image: url('{% static 'img/banner.jpg' %}');
+        background-size: cover;
+        background-position: center;
+        height: 420px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+     ">
+    
+    <!-- Overlay -->
+    <div style="
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+    "></div>
+
+    <!-- Text -->
+    <div style="
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: white;
+    ">
+        <h1 class="display-4 fw-bold">Colecciona lo que amas</h1>
+        <p class="lead">Figuras, sets exclusivos y piezas únicas para fans reales.</p>
+        <a href="{% url 'producto_list' %}" class="btn btn-primary btn-lg mt-3">Ver Productos</a>
+    </div>
+</div>
+</section>
+
+
+<!-- ========================== -->
+<!-- CATEGORÍAS DESTACADAS -->
+<!-- ========================== -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold">Categorías Destacadas</h2>
+
+        <div class="row justify-content-center">
+            {% for categoria in categorias %}
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm border-0 h-100 text-center p-3">
+                    <div class="card-body">
+
+                        <h4 class="card-title fw-bold">{{ categoria.nombre }}</h4>
+
+                        <p class="card-text text-muted">
+                            {{ categoria.descripcion|truncatechars:100 }}
+                        </p>
+
+                        <a href="{% url 'producto_list' %}" class="btn btn-outline-primary">
+                            Ver productos
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted">No hay categorías creadas aún.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================== -->
+<!-- PRODUCTOS DESTACADOS -->
+<!-- ========================== -->
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold">Productos Destacados</h2>
+
+        <div class="row">
+            {% for producto in productos %}
+            <div class="col-md-3 mb-4">
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">{{ producto.nombre }}</h5>
+                        <p class="card-text text-muted mb-1">{{ producto.categoria.nombre }}</p>
+
+                        <p class="fw-bold text-primary">${{ producto.precio }}</p>
+
+                        <a href="{% url 'add_to_cart' producto.id %}" class="btn btn-success btn-sm mt-2">
+                            Agregar al carrito
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted">No hay productos disponibles por ahora.</p>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'producto_list' %}" class="btn btn-outline-primary btn-lg">
+                Ver todos los productos
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ========================== -->
+<!-- FOOTER CALL TO ACTION -->
+<!-- ========================== -->
+<section class="py-5 bg-primary text-light text-center">
+    <h2 class="fw-bold">Únete a nuestra comunidad de coleccionistas</h2>
+    <p class="mt-2">Regístrate para recibir ofertas exclusivas y novedades de la tienda.</p>
+
+    <a href="{% url 'register' %}" class="btn btn-light btn-lg mt-3">
+        Crear cuenta
+    </a>
+</section>
+
+{% endblock %}

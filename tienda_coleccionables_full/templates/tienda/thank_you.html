@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="text-center">
+        <h1 class="display-4">¡Gracias por tu compra!</h1>
+        <p class="lead">Tu pedido ha sido registrado correctamente.</p>
+
+        <div class="card shadow mt-4 p-4 mx-auto" style="max-width: 600px;">
+            <h4>Pedido #{{ pedido.id }}</h4>
+            <p><strong>Fecha:</strong> {{ pedido.fecha_pedido }}</p>
+            <p><strong>Estado:</strong> {{ pedido.estado }}</p>
+
+            <hr>
+
+            <a href="{% url 'producto_list' %}" class="btn btn-primary btn-lg mt-2">
+                Seguir comprando
+            </a>
+
+            <a href="{% url 'pedido_list' %}" class="btn btn-outline-dark btn-lg mt-2">
+                Ver mis pedidos
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
